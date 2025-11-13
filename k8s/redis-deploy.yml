@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: klume-redis
+  labels:
+    app: klume-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: klume-redis
+  template:
+    metadata:
+      labels:
+        app: klume-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.2-alpine
+          ports:
+            - containerPort: 6379
+          resources:
+            limits:
+              memory: "256Mi"
+              cpu: "100m"
+          command: ["redis-server", "--appendonly", "no"]

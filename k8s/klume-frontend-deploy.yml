@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: klume-frontend
+  labels:
+    app: klume-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: klume-frontend
+  template:
+    metadata:
+      labels:
+        app: klume-frontend
+    spec:
+      containers:
+        - name: klume-frontend
+          image: ghi512/klume-fe:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80

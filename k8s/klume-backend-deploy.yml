@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: klume-backend
+  labels:
+    app: klume-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: klume-backend
+  template:
+    metadata:
+      labels:
+        app: klume-backend
+    spec:
+      containers:
+        - name: klume-backend
+          image: ghi512/klume-be:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            # ===== DATABASE =====
+            - name: DB_URL
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: DB_URL
+
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: DB_USERNAME
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: DB_PASSWORD
+
+            # ===== REDIS =====
+            - name: REDIS_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: REDIS_HOST
+
+            - name: REDIS_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: REDIS_PORT
+
+            # ===== MONGODB =====
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: MONGO_URI
+
+            - name: MONGO_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: MONGO_DATABASE
+
+            # ===== AWS S3 =====
+            - name: AWS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: AWS_ACCESS_KEY
+
+            - name: AWS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: AWS_SECRET_KEY
+
+            - name: AWS_S3_BUCKET
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: AWS_S3_BUCKET
+
+            - name: AWS_REGION
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: AWS_REGION
+
+            # ===== Google OAuth =====
+            - name: GOOGLE_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: GOOGLE_CLIENT_ID
+
+            - name: GOOGLE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: GOOGLE_CLIENT_SECRET
+
+            # ===== MAIL =====
+            - name: MAIL_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: MAIL_USERNAME
+
+            - name: MAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: MAIL_PASSWORD
+
+            # ===== JWT =====
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: JWT_SECRET
+
+            # ===== OAUTH REDIRECT =====
+            - name: OAUTH_REDIRECT_URL
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: OAUTH_REDIRECT_URL
+
+            # ===== CORS =====
+            - name: CORS_ALLOWED_ORIGINS
+              valueFrom:
+                secretKeyRef:
+                  name: klume-secret
+                  key: CORS_ALLOWED_ORIGINS
